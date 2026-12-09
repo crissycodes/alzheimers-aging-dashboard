@@ -8,7 +8,7 @@ st.set_page_config(page_title="Alzheimer's & Healthy Aging", layout="wide")
 @st.cache_data
 def get_data():
     # Cached so the CSV is only read and cleaned once per session
-    return load_and_clean("data/raw/alzheimers_brfss.csv")
+    return load_and_clean("data/alzheimers_brfss_slim.csv.gz")
 
 
 def options(series, first=None):
