@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Large raw data files
+# Download the source CSV separately; keep raw data out of Git.
+data/raw/*.csv
