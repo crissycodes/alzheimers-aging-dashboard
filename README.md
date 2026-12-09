@@ -2,7 +2,7 @@
 
 Interactive Streamlit dashboard of US state-level Alzheimer's and healthy aging indicators from CDC BRFSS data.
 
-**Live app:** [Open the dashboard](https://alzheimers-aging-dashboard-qhxttpcrm5m5ppictkulkq.streamlit.app)
+**Live app:** [Open the dashboard](https://chris-alzheimers-dashboard.streamlit.app)
 
 ![Dashboard screenshot](docs/screenshot.png)
 
