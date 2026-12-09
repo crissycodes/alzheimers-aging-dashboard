@@ -17,6 +17,14 @@ I believe open data is most useful when people can actually explore it. Coming f
 - **Downloaded:** 09 Dec 2026
 - Values are survey estimates, not clinical diagnoses.
 
+## Data cleaning
+- Downloaded the full dataset in pages (284,142 rows); a single API request is capped at 100,000 rows.
+- Removed 91,334 rows with no published estimate. The CDC suppresses estimates when the sample size is under 50 or the relative standard error exceeds 30% (78,875 rows), or marks them "No Data Available" (12,459 rows).
+- Kept 192,808 rows. No duplicate rows were found.
+- `rowid` is not a unique key (36,046 distinct values across 284,142 rows), so it was not used to deduplicate.
+- Each row combines two breakdown layers (age group, plus an optional sex or race/ethnicity split). The dashboard filters one breakdown at a time to avoid double counting.
+- Flagged the 50 states and DC for mapping. National (US), territory (PR, GU, VI), and Census region (MDW, NRE, SOU, WEST) rows are excluded from the map and trend line.
+
 ## Clean data check (`src.clean.load_and_clean`)
 Output from:
 ```python

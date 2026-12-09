@@ -39,24 +39,38 @@ sub = sub[sub["topic"] == topic]
 question = st.sidebar.selectbox("Question", options(sub["question"]))
 sub = sub[sub["question"] == question]
 
-# A question can be reported as different value types (e.g. crude vs
-# age-adjusted). Mixing them would double count, so pick one.
+# Value types in this dataset are "Percentage" and "Mean" (e.g. mean days).
+# They use different scales, so only one is shown at a time.
 vtype = st.sidebar.selectbox("Value type", options(sub["data_value_type"]))
 sub = sub[sub["data_value_type"] == vtype]
 
-# Pick ONE breakdown and ONE group to avoid double counting
-cat = st.sidebar.selectbox(
-    "Breakdown", options(sub["stratificationcategory1"], first="Overall")
+# Breakdown layer 1 is always age group. "Overall" = all ages in the survey.
+age = st.sidebar.selectbox(
+    "Age group", options(sub["stratification1"], first="Overall")
 )
-sub = sub[sub["stratificationcategory1"] == cat]
-group = st.sidebar.selectbox("Group", options(sub["stratification1"], first="Overall"))
-sub = sub[sub["stratification1"] == group]
+sub = sub[sub["stratification1"] == age]
 
-# Keep real US states + DC only, so national and territory rows don't
-# distort the map, the trend line, or the averages
+# Breakdown layer 2 is an optional extra split (Sex or Race/Ethnicity).
+# "None" means no further split, so it is the default and the true overall.
+cat2 = st.sidebar.selectbox(
+    "Also break down by",
+    options(sub["stratificationcategory2"], first="None"),
+)
+sub = sub[sub["stratificationcategory2"] == cat2]
+
+# Only ask for a group when a second breakdown was actually chosen
+if cat2 == "None":
+    group2 = "None"
+else:
+    group2 = st.sidebar.selectbox("Group", options(sub["stratification2"]))
+    sub = sub[sub["stratification2"] == group2]
+
+# Keep real US states + DC only, so national, territory and regional rows
+# don't distort the map, the trend line, or the averages
 sub = sub[sub["is_state"]]
 
 # Stop gracefully if this filter combination has no data
+# (common for small groups, because the CDC suppresses unreliable estimates)
 if sub.empty:
     st.warning("No data for this combination. Try a different filter.")
     st.stop()
@@ -72,7 +86,8 @@ else:
 current = sub[sub["year"] == year]
 
 st.subheader(question)
-st.caption(f"Value type: {vtype} | Unit: {unit} | Breakdown: {cat}: {group}")
+breakdown = "No further split" if cat2 == "None" else f"{cat2}: {group2}"
+st.caption(f"Value type: {vtype} | Unit: {unit} | Age group: {age} | {breakdown}")
 
 # ---- Charts ----
 col1, col2 = st.columns(2)
