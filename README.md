@@ -2,6 +2,10 @@
 
 Interactive Streamlit dashboard of US state-level Alzheimer's and healthy aging indicators from CDC BRFSS data.
 
+**Live app:** [Open the dashboard](https://alzheimers-aging-dashboard-qhxttpcrm5m5ppictkulkq.streamlit.app)
+
+![Dashboard screenshot](docs/screenshot.png)
+
 ## Why I built this
 I believe open data is most useful when people can actually explore it. Coming from 5+ years of software development and currently studying for an MSc in Data Science, I built this dashboard to learn how to clean, analyse, and present health data in a transparent, reproducible way, with a growing interest in how AI and open data can support aging and Alzheimer's research.
 
