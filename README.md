@@ -17,6 +17,36 @@ I believe open data is most useful when people can actually explore it. Coming f
 - **Downloaded:** 09 Dec 2026
 - Values are survey estimates, not clinical diagnoses.
 
+## Clean data check (`src.clean.load_and_clean`)
+Output from:
+```python
+from src.clean import load_and_clean
+
+df = load_and_clean("data/raw/alzheimers_brfss.csv")
+print(df.shape)
+print(df["is_state"].value_counts())
+print(sorted(df.loc[~df["is_state"], "locationabbr"].unique()))
+print(df["data_value_type"].value_counts())
+print(df["data_value_unit"].value_counts())
+```
+
+```text
+(29673, 17)
+is_state
+True     24922
+False     4751
+Name: count, dtype: int64
+['GU', 'MDW', 'NRE', 'PR', 'SOU', 'US', 'VI', 'WEST']
+data_value_type
+Percentage    27353
+Mean           2320
+Name: count, dtype: int64[pyarrow]
+data_value_unit
+%         27353
+Number     2320
+Name: count, dtype: int64[pyarrow]
+```
+
 ## Limitations
 - Self-reported survey data, subject to reporting bias
 - Shows patterns, not causes
